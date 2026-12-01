@@ -8,79 +8,54 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0d;
-  --panel:#111115;
-  --border:#222228;
-  --text:#f0f0f5;
-  --muted:#7a7a88;
-  --dim:#2a2a32;
-
-  --pixel:#6B3FA0;
-  --fsl:#2B4FC7;
-  --tengb:#A33030;
-  --buzz:#2D2D2D;
-  --watch:#2D6BE4;
-  --android:#111111;
-  --success:#10b981;
-  --success-bg:rgba(16,185,129,0.12);
-  --success-border:rgba(16,185,129,0.3);
+  --bg:#0a0a0d;--panel:#111115;--border:#222228;--text:#f0f0f5;--muted:#7a7a88;--dim:#2a2a32;
+  --pixel:#6B3FA0;--fsl:#2B4FC7;--tengb:#A33030;--buzz:#2D2D2D;--watch:#1a6b3a;--tg:#1a5276;
+  --success:#10b981;--success-bg:rgba(16,185,129,0.12);--success-border:rgba(16,185,129,0.3);
 }
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 60px}
 .wrap{width:100%;max-width:560px}
-
 .header{text-align:center;margin-bottom:28px}
-.logo{font-size:26px;font-weight:700;color:var(--text);letter-spacing:-1px}
+.logo{font-size:26px;font-weight:700;letter-spacing:-1px}
 .logo span{color:#2B4FC7}
 .sub{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2.5px;text-transform:uppercase}
-
 .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px}
 .input-label{font-size:11px;color:var(--muted);margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
-textarea{width:100%;height:170px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;resize:vertical;outline:none;line-height:1.65;transition:border 0.2s}
+textarea{width:100%;height:170px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;resize:vertical;outline:none;line-height:1.65;transition:border 0.2s}
 textarea:focus{border-color:#2B4FC7}
 textarea::placeholder{color:var(--dim)}
-
-.gen-btn{width:100%;margin-top:12px;padding:14px;border:none;border-radius:9px;background:#2B4FC7;color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s;letter-spacing:0.3px}
+.gen-btn{width:100%;margin-top:12px;padding:14px;border:none;border-radius:9px;background:#2B4FC7;color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s}
 .gen-btn:hover{background:#2341a8}
 .gen-btn:active{transform:scale(0.98)}
-
-/* Copy all buttons */
 .copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.cp-btn{padding:12px 8px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity 0.15s;letter-spacing:0.2px;color:#fff}
+.cp-btn{padding:11px 8px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity 0.15s;color:#fff}
 .cp-btn:hover{opacity:0.82}
 .cp-btn:active{transform:scale(0.97)}
-.cp-purple{background:var(--pixel)}
-.cp-blue{background:var(--fsl)}
-.cp-red{background:var(--tengb)}
-.cp-green{background:var(--success)}
-
-/* Tiles */
+.cp-pixel{background:var(--pixel)}
+.cp-fsl{background:var(--fsl)}
+.cp-10g{background:var(--tengb)}
+.cp-1dm{background:var(--success)}
 .tile{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;animation:fadeUp 0.3s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.tile-name{font-size:13.5px;font-weight:600;color:var(--text);word-break:break-all;line-height:1.55;margin-bottom:5px}
-.tile-meta{font-size:11px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.tile-name{font-size:13px;font-weight:600;word-break:break-all;line-height:1.55;margin-bottom:4px}
+.tile-meta{font-size:11px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .dot{width:4px;height:4px;border-radius:50%;background:#3a3a44;display:inline-block;flex-shrink:0}
-
-/* Server buttons — solid fills like reference */
 .server-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
-.sv-btn{padding:14px 6px;border-radius:9px;font-size:13px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:opacity 0.15s;border:none;color:#fff;letter-spacing:0.2px}
+.sv-btn{padding:13px 6px;border-radius:9px;font-size:12px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:opacity 0.15s;border:none;color:#fff}
 .sv-btn:hover{opacity:0.82}
 .sv-btn:active{transform:scale(0.97)}
-.sv-btn .ti{font-size:17px}
-
 .sv-pixel{background:var(--pixel)}
 .sv-fsl{background:var(--fsl)}
 .sv-10g{background:var(--tengb)}
 .sv-buzz{background:var(--buzz);border:1px solid #3a3a3a}
-
-/* 1DM full width */
-.dm-btn{width:100%;padding:14px;border-radius:9px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success);font-size:13.5px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:opacity 0.15s}
+.sv-watch{background:var(--watch)}
+.sv-tg{background:var(--tg)}
+.sv-hidden{display:none}
+.dm-btn{width:100%;padding:14px;border-radius:9px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success);font-size:13px;font-weight:700;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:opacity 0.15s;margin-top:0}
 .dm-btn:hover{opacity:0.78}
-
 .back-btn{width:100%;padding:11px;border-radius:9px;background:transparent;border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px;transition:border-color 0.15s,color 0.15s}
 .back-btn:hover{border-color:#3a3a44;color:var(--text)}
-
-.count-badge{background:var(--dim);color:var(--muted);padding:5px 12px;border-radius:7px;font-size:11px;font-weight:600;text-align:center;margin-bottom:14px;letter-spacing:0.3px}
-
+.count-badge{background:var(--dim);color:var(--muted);padding:5px 12px;border-radius:7px;font-size:11px;font-weight:600;text-align:center;margin-bottom:14px}
+.no-link{opacity:0.3;cursor:not-allowed;pointer-events:none}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--success);color:#000;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:700;opacity:0;transition:opacity 0.25s;pointer-events:none;white-space:nowrap;z-index:999;box-shadow:0 4px 20px rgba(16,185,129,0.4)}
 .toast.on{opacity:1}
 </style>
@@ -94,7 +69,7 @@ textarea::placeholder{color:var(--dim)}
 
   <div id="inputSection">
     <div class="card">
-      <div class="input-label">Script output</div>
+      <div class="input-label">Script output (V21)</div>
       <textarea id="rawInput" placeholder="Paste Python script output here — from [✓] to end..."></textarea>
       <button class="gen-btn" onclick="generate()">
         <i class="ti ti-bolt"></i> Generate Tiles
@@ -104,10 +79,10 @@ textarea::placeholder{color:var(--dim)}
 
   <div id="resultsSection" style="display:none">
     <div class="copy-grid">
-      <button class="cp-btn cp-purple" onclick="copyAll('pixel')"><i class="ti ti-copy"></i> Copy Pixel</button>
-      <button class="cp-btn cp-blue" onclick="copyAll('fsl')"><i class="ti ti-copy"></i> Copy FSL</button>
-      <button class="cp-btn cp-red" onclick="copyAll('10g')"><i class="ti ti-copy"></i> Copy 10Gbps</button>
-      <button class="cp-btn cp-green" onclick="copyAll('1dm')"><i class="ti ti-copy"></i> Copy 1DM+</button>
+      <button class="cp-btn cp-pixel" onclick="copyAll('pixel')"><i class="ti ti-copy"></i> Copy Pixel</button>
+      <button class="cp-btn cp-fsl" onclick="copyAll('fsl')"><i class="ti ti-copy"></i> Copy FSL</button>
+      <button class="cp-btn cp-10g" onclick="copyAll('10g')"><i class="ti ti-copy"></i> Copy 10Gbps</button>
+      <button class="cp-btn cp-1dm" onclick="copyAll('1dm')"><i class="ti ti-copy"></i> Copy 1DM+</button>
     </div>
     <div id="countBadge" class="count-badge"></div>
     <div id="tiles"></div>
@@ -119,49 +94,139 @@ textarea::placeholder{color:var(--dim)}
 
 <script>
 let files=[];
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2300)}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2300);
+}
+
 function generate(){
   const raw=document.getElementById('rawInput').value;
   if(!raw.trim()){toast('⚠ Paste script output first');return}
+
   const blocks=raw.split('[✓]').filter(b=>b.trim());
   files=[];
+
   blocks.forEach(b=>{
-    const t=b.match(/^\s*(.*?\.(mkv|mp4|zip|rar))/i);
-    const intent=b.match(/▶ 1DM Intent\s*:\s*(intent:\/\/[^\n]+)/);
-    const http=b.match(/▶ HTTP Direct\s*:\s*(https?:\/\/[^\n]+)/);
-    if(t&&http)files.push({title:t[1].trim(),intent:intent?intent[1].trim():http[1].trim(),http:http[1].trim()});
+    // Title — first line after [✓]
+    const titleMatch=b.match(/^\s*(.+?\.(mkv|mp4|zip|rar))/i);
+    if(!titleMatch) return;
+    const title=titleMatch[1].trim();
+
+    // Size
+    const sizeMatch=b.match(/\[(\d+\.?\d*\s*(?:MB|GB))\]/i);
+    const size=sizeMatch?sizeMatch[1]:'';
+
+    // All server links — V21 format: ▶ SERVERNAME  : url
+    const servers={};
+    const serverRe=/▶\s*([A-Z0-9_]+(?:\s+[A-Z0-9]+)*)\s*:\s*(https?:\/\/[^\n\r]+)/gi;
+    let m;
+    while((m=serverRe.exec(b))!==null){
+      const key=m[1].trim().toLowerCase().replace(/\s+/g,'_');
+      const url=m[2].trim();
+      if(key!=='1dm_intent') servers[key]=url;
+    }
+
+    // 1DM intent
+    const intentMatch=b.match(/▶\s*1DM\s*(?:INTENT|Intent)?\s*:\s*(intent:\/\/[^\n\r]+)/i);
+    const intent=intentMatch?intentMatch[1].trim():'';
+
+    // Fallback: old format HTTP Direct
+    const httpMatch=b.match(/▶\s*HTTP(?:\s+Direct)?\s*:\s*(https?:\/\/[^\n\r]+)/i);
+    if(httpMatch && !servers['fsl_server'] && !servers['fsl']){
+      servers['fsl']=httpMatch[1].trim();
+    }
+
+    if(Object.keys(servers).length===0 && !intent) return;
+
+    files.push({title,size,servers,intent});
   });
-  if(!files.length){toast('⚠ No valid links found');return}
+
+  if(!files.length){toast('⚠ No valid links found — check format');return}
+
   document.getElementById('inputSection').style.display='none';
   document.getElementById('resultsSection').style.display='block';
   document.getElementById('countBadge').textContent=`${files.length} file${files.length>1?'s':''} found`;
   renderTiles();
 }
+
+function getLink(f, type){
+  const s=f.servers;
+  if(type==='pixel') return s['pixel']||s['pixelserver']||s['pixel_server']||null;
+  if(type==='fsl')   return s['fsl']||s['fsl_server']||s['fsl_server_']||null;
+  if(type==='10g')   return s['10gbps']||s['10_gbps']||s['10gbps_']||null;
+  if(type==='buzz')  return s['buzz']||s['buzz_server']||null;
+  if(type==='watch') return s['watch']||s['watch_online']||null;
+  if(type==='tg')    return s['telegram']||null;
+  return null;
+}
+
 function renderTiles(){
   const c=document.getElementById('tiles');c.innerHTML='';
   files.forEach(f=>{
-    const mb=(900+Math.random()*100).toFixed(0);
-    const d=document.createElement('div');d.className='tile';
+    const pixel=getLink(f,'pixel');
+    const fsl=getLink(f,'fsl');
+    const tengb=getLink(f,'10g');
+    const buzz=getLink(f,'buzz');
+    const watch=getLink(f,'watch');
+    const tg=getLink(f,'tg');
+
+    const btn=(href,cls,icon,label)=>{
+      if(!href) return `<span class="sv-btn ${cls} no-link"><i class="ti ${icon}"></i> ${label}</span>`;
+      return `<a href="${href}" class="sv-btn ${cls}" target="_blank"><i class="ti ${icon}"></i> ${label}</a>`;
+    };
+
+    const dmBtn=f.intent
+      ?`<a href="${f.intent}" class="dm-btn" target="_blank"><i class="ti ti-brand-android"></i> Open / Download with 1DM+</a>`
+      :`<span class="dm-btn no-link" style="opacity:0.3"><i class="ti ti-brand-android"></i> 1DM+ N/A</span>`;
+
+    // Extra row for watch/telegram if available
+    let extraRow='';
+    if(watch||tg){
+      extraRow=`<div class="server-grid" style="margin-top:8px">
+        ${watch?`<a href="${watch}" class="sv-btn sv-watch" target="_blank"><i class="ti ti-player-play"></i> Watch Online</a>`:''}
+        ${tg?`<a href="${tg}" class="sv-btn sv-tg" target="_blank"><i class="ti ti-brand-telegram"></i> Telegram</a>`:''}
+      </div>`;
+    }
+
+    const d=document.createElement('div');
+    d.className='tile';
     d.innerHTML=`
       <div class="tile-name">${f.title}</div>
-      <div class="tile-meta"><span class="dot"></span>${mb} MB<span class="dot"></span>video/x-matroska</div>
-      <div class="server-grid">
-        <a href="${f.http}" class="sv-btn sv-pixel" target="_blank"><i class="ti ti-download"></i> PixelServer</a>
-        <a href="${f.http}" class="sv-btn sv-fsl" target="_blank"><i class="ti ti-download"></i> FSL Server</a>
-        <a href="${f.http}" class="sv-btn sv-10g" target="_blank"><i class="ti ti-bolt"></i> 10 Gbps</a>
-        <a href="${f.http}" class="sv-btn sv-buzz" target="_blank"><i class="ti ti-download"></i> Buzz Server</a>
+      <div class="tile-meta">
+        ${f.size?`<span class="dot"></span>${f.size}`:''}
+        <span class="dot"></span>video/x-matroska
       </div>
-      <a href="${f.intent}" class="dm-btn" target="_blank"><i class="ti ti-brand-android"></i> DL / Open with Android App</a>
+      <div class="server-grid">
+        ${btn(pixel,'sv-pixel','ti-download','PixelServer')}
+        ${btn(fsl,'sv-fsl','ti-download','FSL Server')}
+        ${btn(tengb,'sv-10g','ti-bolt','10 Gbps')}
+        ${btn(buzz,'sv-buzz','ti-download','Buzz Server')}
+      </div>
+      ${extraRow}
+      <div style="margin-top:8px">${dmBtn}</div>
     `;
     c.appendChild(d);
   });
 }
+
 function copyAll(type){
   if(!files.length)return;
-  const links=files.map(f=>type==='1dm'?f.intent:f.http).join('\n');
+  let links=[];
+  if(type==='1dm'){
+    links=files.map(f=>f.intent).filter(Boolean);
+  } else {
+    const map={pixel:'pixel',fsl:'fsl','10g':'10g'};
+    links=files.map(f=>getLink(f,map[type])).filter(Boolean);
+  }
+  if(!links.length){toast('⚠ No links of this type found');return}
   const labels={pixel:'Pixel',fsl:'FSL','10g':'10Gbps','1dm':'1DM+'};
-  navigator.clipboard.writeText(links).then(()=>toast(`✓ ${files.length} ${labels[type]} links copied`)).catch(()=>toast('Copy failed'));
+  navigator.clipboard.writeText(links.join('\n'))
+    .then(()=>toast(`✓ ${links.length} ${labels[type]} links copied`))
+    .catch(()=>toast('Copy failed'));
 }
+
 function reset(){
   document.getElementById('inputSection').style.display='block';
   document.getElementById('resultsSection').style.display='none';
