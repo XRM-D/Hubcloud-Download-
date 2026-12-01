@@ -109,34 +109,45 @@ function generate(){
   files=[];
 
   blocks.forEach(b=>{
-    // Title — first line after [✓]
-    const titleMatch=b.match(/^\s*(.+?\.(mkv|mp4|zip|rar))/i);
+    // Title — first line after [✓], supports filename.mkv OR File_N
+    const titleMatch=b.match(/^\s*(.+?\.(mkv|mp4|zip|rar))/i)
+      || b.match(/^\s*(File_\d+)/i);
     if(!titleMatch) return;
     const title=titleMatch[1].trim();
 
-    // Size
+    // Size — matches [932.36 MB] or [1.2 GB]
     const sizeMatch=b.match(/\[(\d+\.?\d*\s*(?:MB|GB))\]/i);
-    const size=sizeMatch?sizeMatch[1]:'';
+    const size=sizeMatch?sizeMatch[1].trim():'';
 
-    // All server links — V21 format: ▶ SERVERNAME  : url
+    // All server links — handle both V21 emoji format and old ▶ format
     const servers={};
-    const serverRe=/▶\s*([A-Z0-9_]+(?:\s+[A-Z0-9]+)*)\s*:\s*(https?:\/\/[^\n\r]+)/gi;
-    let m;
-    while((m=serverRe.exec(b))!==null){
-      const key=m[1].trim().toLowerCase().replace(/\s+/g,'_');
-      const url=m[2].trim();
-      if(key!=='1dm_intent') servers[key]=url;
-    }
 
-    // 1DM intent
-    const intentMatch=b.match(/▶\s*1DM\s*(?:INTENT|Intent)?\s*:\s*(intent:\/\/[^\n\r]+)/i);
-    const intent=intentMatch?intentMatch[1].trim():'';
+    // Parse line by line — works with both V21 emoji and old ▶ format
+    let intent='';
+    b.split('\n').forEach(line=>{
+      const l=line.trim();
+      // Find https:// or intent:// on this line
+      const httpIdx=l.indexOf('https://');
+      const intentIdx=l.indexOf('intent://');
+      const ll=l.toLowerCase();
 
-    // Fallback: old format HTTP Direct
-    const httpMatch=b.match(/▶\s*HTTP(?:\s+Direct)?\s*:\s*(https?:\/\/[^\n\r]+)/i);
-    if(httpMatch && !servers['fsl_server'] && !servers['fsl']){
-      servers['fsl']=httpMatch[1].trim();
-    }
+      if(intentIdx!==-1){
+        intent=l.substring(intentIdx).trim();
+        return;
+      }
+      if(httpIdx===-1) return;
+      const url=l.substring(httpIdx).trim();
+
+      if(ll.includes('pixel') && !servers['pixel']) servers['pixel']=url;
+      else if(ll.includes('fsl') && !servers['fsl']) servers['fsl']=url;
+      else if((ll.includes('10 gbps')||ll.includes('10gbps')||ll.includes('10 g')) && !servers['10gbps']) servers['10gbps']=url;
+      else if(ll.includes('buzz') && !servers['buzz']) servers['buzz']=url;
+      else if(ll.includes('watch') && !servers['watch']) servers['watch']=url;
+      else if(ll.includes('telegram') && !servers['telegram']) servers['telegram']=url;
+      else if(ll.includes('http direct') || ll.includes('fsl server')){
+        if(!servers['fsl']) servers['fsl']=url;
+      }
+    });
 
     if(Object.keys(servers).length===0 && !intent) return;
 
