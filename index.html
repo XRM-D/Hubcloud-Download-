@@ -101,6 +101,60 @@ function toast(msg){
   setTimeout(()=>t.classList.remove('on'),2300);
 }
 
+// ✅ ROBUST TITLE EXTRACTION — handles pack-page format, File_N format,
+// "Name: xxx" format, standalone names, and falls back to first meaningful line.
+function extractTitle(block){
+  let b = block.replace(/^\s*\[✓\]\s*/, '');
+
+  // 1. "Name:" / "Filename:" / "File Name:" / "Title:" anywhere in the block
+  let m = b.match(/(?:^|\n)\s*(?:File\s*Name|Filename|Name|Title)\s*[:=]\s*([^\n]+)/i);
+  if (m && m[1]) {
+    let t = m[1].trim();
+    t = t.replace(/\s*\[\d+\.?\d*\s*(?:KB|MB|GB)\]?\s*$/i, '').trim();
+    if (t && !/^(?:File[_\s]*\d+|N\/A|-)$/i.test(t) && t.length < 500) return t;
+  }
+
+  // 2. "File_N: filename.ext" — name lives on the same line as File_N
+  m = b.match(/^\s*File[_\s]*\d+\s*[:=]\s*([^\n]+)/i);
+  if (m && m[1]) {
+    let t = m[1].trim().replace(/\s*\[\d+\.?\d*\s*(?:KB|MB|GB)\]?\s*$/i, '').trim();
+    if (t && t.length < 500) return t;
+  }
+
+  // 3. Scan early lines (before any URL) for anything ending with a known extension
+  const lines = b.split('\n');
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^(?:https?|intent):/i.test(line)) break;
+    const em = line.match(/^(.+?\.(mkv|mp4|avi|mov|webm|m4v|flv|wmv|zip|rar|7z|tar|gz|iso|m2ts|ts|mpg|mpeg|3gp|srt))\b/i);
+    if (em) {
+      let t = em[1].trim();
+      t = t.replace(/^(?:File\s*Name|Filename|Name|Title)\s*[:=]\s*/i, '').trim();
+      t = t.replace(/^\d+[\.\)]\s+/, '').trim();
+      if (t && t.length < 500) return t;
+    }
+  }
+
+  // 4. Standalone "File_N" (old V21 fallback)
+  m = b.match(/^\s*(File[_\s]*\d+)\b/i);
+  if (m) return m[1].trim();
+
+  // 5. Last resort — first meaningful non-URL, non-size, non-server line
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^(?:https?|intent):/i.test(line)) break;
+    if (/^\[?\d+\.?\d*\s*(?:KB|MB|GB)\]?$/i.test(line)) continue;
+    if (/^(?:▶|→|➜|•|pixel|fsl|buzz|watch|telegram|10\s*gbps)/i.test(line)) continue;
+    let t = line.replace(/^\d+[\.\)]\s+/, '').trim();
+    t = t.replace(/\s*\[\d+\.?\d*\s*(?:KB|MB|GB)\]?\s*$/i, '').trim();
+    if (t && t.length > 0 && t.length < 300) return t;
+  }
+
+  return '';
+}
+
 function generate(){
   const raw=document.getElementById('rawInput').value;
   if(!raw.trim()){toast('⚠ Paste script output first');return}
@@ -109,49 +163,50 @@ function generate(){
   files=[];
 
   blocks.forEach(b=>{
-    // Title — first line after [✓], supports filename.mkv OR File_N
-    const titleMatch=b.match(/^\s*(.+?\.(mkv|mp4|zip|rar))/i)
-      || b.match(/^\s*(File_\d+)/i);
-    if(!titleMatch) return;
-    const title=titleMatch[1].trim();
+    // ✅ Use robust extractor — no more early-return-on-title-fail
+    const title = extractTitle(b);
 
-    // Size — matches [932.36 MB] or [1.2 GB]
-    const sizeMatch=b.match(/\[(\d+\.?\d*\s*(?:MB|GB))\]/i);
-    const size=sizeMatch?sizeMatch[1].trim():'';
+    // Size — now also accepts KB
+    const sizeMatch = b.match(/\[(\d+\.?\d*\s*(?:KB|MB|GB))\]/i);
+    const size = sizeMatch ? sizeMatch[1].trim() : '';
 
-    // All server links — handle both V21 emoji format and old ▶ format
-    const servers={};
+    // Server + intent parsing (unchanged)
+    const servers = {};
+    let intent = '';
 
-    // Parse line by line — works with both V21 emoji and old ▶ format
-    let intent='';
     b.split('\n').forEach(line=>{
-      const l=line.trim();
-      // Find https:// or intent:// on this line
-      const httpIdx=l.indexOf('https://');
-      const intentIdx=l.indexOf('intent://');
-      const ll=l.toLowerCase();
+      const l = line.trim();
+      const httpIdx = l.indexOf('https://');
+      const intentIdx = l.indexOf('intent://');
+      const ll = l.toLowerCase();
 
-      if(intentIdx!==-1){
-        intent=l.substring(intentIdx).trim();
+      if (intentIdx !== -1){
+        intent = l.substring(intentIdx).trim();
         return;
       }
-      if(httpIdx===-1) return;
-      const url=l.substring(httpIdx).trim();
+      if (httpIdx === -1) return;
+      const url = l.substring(httpIdx).trim();
 
-      if(ll.includes('pixel') && !servers['pixel']) servers['pixel']=url;
-      else if(ll.includes('fsl') && !servers['fsl']) servers['fsl']=url;
-      else if((ll.includes('10 gbps')||ll.includes('10gbps')||ll.includes('10 g')) && !servers['10gbps']) servers['10gbps']=url;
-      else if(ll.includes('buzz') && !servers['buzz']) servers['buzz']=url;
-      else if(ll.includes('watch') && !servers['watch']) servers['watch']=url;
-      else if(ll.includes('telegram') && !servers['telegram']) servers['telegram']=url;
-      else if(ll.includes('http direct') || ll.includes('fsl server')){
-        if(!servers['fsl']) servers['fsl']=url;
+      if (ll.includes('pixel') && !servers['pixel']) servers['pixel'] = url;
+      else if (ll.includes('fsl') && !servers['fsl']) servers['fsl'] = url;
+      else if ((ll.includes('10 gbps')||ll.includes('10gbps')||ll.includes('10 g')) && !servers['10gbps']) servers['10gbps'] = url;
+      else if (ll.includes('buzz') && !servers['buzz']) servers['buzz'] = url;
+      else if (ll.includes('watch') && !servers['watch']) servers['watch'] = url;
+      else if (ll.includes('telegram') && !servers['telegram']) servers['telegram'] = url;
+      else if (ll.includes('http direct') || ll.includes('fsl server')){
+        if (!servers['fsl']) servers['fsl'] = url;
       }
     });
 
-    if(Object.keys(servers).length===0 && !intent) return;
+    if (Object.keys(servers).length === 0 && !intent) return;
 
-    files.push({title,size,servers,intent});
+    // ✅ Title or safe fallback — file is never silently dropped
+    files.push({
+      title: title || `File ${files.length + 1}`,
+      size,
+      servers,
+      intent
+    });
   });
 
   if(!files.length){toast('⚠ No valid links found — check format');return}
@@ -192,7 +247,6 @@ function renderTiles(){
       ?`<a href="${f.intent}" class="dm-btn" target="_blank"><i class="ti ti-brand-android"></i> Open / Download with 1DM+</a>`
       :`<span class="dm-btn no-link" style="opacity:0.3"><i class="ti ti-brand-android"></i> 1DM+ N/A</span>`;
 
-    // Extra row for watch/telegram if available
     let extraRow='';
     if(watch||tg){
       extraRow=`<div class="server-grid" style="margin-top:8px">
